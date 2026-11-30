@@ -43,13 +43,13 @@ function handleAdd(){
 
 useEffect(()=>{
   function callback(e){
-    if(e.code ==== "Escape"){
+    if(e.code === "Escape"){
       onCloseMovie()
     }
 
+  }
     document.addEventListener("keydown", callback)
     return ()=>  document.addEventListener("keydown", callback)
-  }
 }, [onCloseMovie])
 
 useEffect(()=>{
