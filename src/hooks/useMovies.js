@@ -1,46 +1,49 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from 'react'
 
-
-export function useMovies(query){
+export  function useMovies (query){
     const [movies, setMovies] = useState([]);
-    const[isLoading,setIsLoading]=useState(false);
-    const[error,setError]=useState("")
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const KEY = "4e8fee6";
 
-    const KEY = 'f84fc31d'
     useEffect(
         function () {
+
+            // callback?.()
           const controller = new AbortController();
-    
           async function fetchMovies() {
             try {
               setIsLoading(true);
               setError("");
-    
               const res = await fetch(
-                `http://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
+                `https://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
                 { signal: controller.signal }
               );
-    
               if (!res.ok)
                 throw new Error("Something went wrong with fetching movies");
     
               const data = await res.json();
+    
               if (data.Response === "False") throw new Error("Movie not found");
     
               setMovies(data.Search);
-              setError("");
+              setError("")
             } catch (err) {
+              // console.log(err.message);
               if (err.name !== "AbortError") {
-                console.log(err.message);
                 setError(err.message);
               }
             } finally {
               setIsLoading(false);
             }
           }
-        //  handleCloseMovie()
+          if (query.length < 3) {
+            setMovies([]);
+            setError("");
+            return;
+          }
+        
           fetchMovies();
-    
     
           return function () {
             controller.abort();
@@ -49,8 +52,5 @@ export function useMovies(query){
         [query]
       );
 
-      return {
-        movies,isLoading,error
-      }
-    
+      return {movies, isLoading, error}
 }
